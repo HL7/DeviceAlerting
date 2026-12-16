@@ -2,7 +2,7 @@ Profile: DeviceTechnicalAlert
 Parent: DeviceAlert
 Id: device-technical-alert
 Title: "Device Technical Alert"
-Description: "A DeviceAlert representing a technical alert condition, where the alert is about the state of the device rather than about the physiological condition of the patient. The subject is usually the Device; it may be the Patient, for example when the observation the alert is derived from is about the patient, as in the Personal Health Device IG."
+Description: "A DeviceAlert representing a technical alert condition, where the alert is about the state of the device rather than about the physiological condition of the patient. The subject is the Device. As an exception for personal health devices following the Personal Health Device IG, the subject may be the Patient if the alert is derived from an Observation about that Patient."
 * subject only Reference(Device or Patient)
 * type 1..1
 * type = http://terminology.hl7.org/CodeSystem/devicealert-type#technical

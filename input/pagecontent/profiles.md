@@ -71,7 +71,7 @@ Example: [Respiration rate above limit](DeviceAlert-PhysiologicalLimitAlertExamp
 
 ### Device Technical Alert
 
-[Device Technical Alert](StructureDefinition-device-technical-alert.html) describes an alert about the state of the device rather than the physiological condition of the patient. The subject is usually a [Device]({{site.data.fhir.path}}device.html). It may also be a [Patient]({{site.data.fhir.path}}patient.html), for example for personal health devices following the [Personal Health Device IG](https://hl7.org/fhir/uv/phd/), where the observation a technical alert is derived from is about the patient. The alert refers to the [Device]({{site.data.fhir.path}}device.html) or [DeviceMetric]({{site.data.fhir.path}}devicemetric.html) that detected the condition. A technical alert can be raised at any level of the device hierarchy. Point-of-care devices following the [Point-of-Care Device IG](https://hl7.org/fhir/uv/pocd/) usually reference the MDS Device, the top level of the model; a VMD or Channel Device, or a DeviceMetric for an alert about a single measurement, is also possible. Personal health devices following the [Personal Health Device IG](https://hl7.org/fhir/uv/phd/) simply reference the Device.
+[Device Technical Alert](StructureDefinition-device-technical-alert.html) describes an alert about the state of the device rather than the physiological condition of the patient. The subject is a [Device]({{site.data.fhir.path}}device.html). As an exception for personal health devices following the [Personal Health Device IG](https://hl7.org/fhir/uv/phd/), such as wearables, the subject may be the [Patient]({{site.data.fhir.path}}patient.html) if the alert is derived from an Observation about that Patient (invariant `dal-1`). The alert refers to the [Device]({{site.data.fhir.path}}device.html) or [DeviceMetric]({{site.data.fhir.path}}devicemetric.html) that detected the condition. A technical alert can be raised at any level of the device hierarchy. Point-of-care devices following the [Point-of-Care Device IG](https://hl7.org/fhir/uv/pocd/) usually reference the MDS Device, the top level of the model; a VMD or Channel Device, or a DeviceMetric for an alert about a single measurement, is also possible. Personal health devices following the [Personal Health Device IG](https://hl7.org/fhir/uv/phd/) simply reference the Device.
 
 Example: [Communication lost](DeviceAlert-TechnicalAlertExample.html).
 
@@ -90,8 +90,6 @@ Examples: [Replace battery](DeviceAlert-AdvisoryAlertExample.html), [Nurse call]
 ### Observation and Device
 
 In all profiles, when the Observation referenced in `derivedFrom.observation` and the DeviceAlert originate from the same DeviceMetric or Device, `Observation.device` SHOULD reference the same DeviceMetric or Device as `DeviceAlert.device`.
-
-*Proposed, under discussion in the work group:* in all profiles, when `derivedFrom.observation` is present, `subject` should reference the same resource as the subject of each referenced Observation (invariant `dal-1`, currently a warning).
 
 ### Device Hierarchy
 
