@@ -10,7 +10,12 @@ The examples in this guide use the following code systems:
 |---|---|---|
 | ISO/IEEE 11073-10101 (MDC) | `urn:iso:std:iso:11073:10101` |
 | [DeviceAlert Type](http://terminology.hl7.org/CodeSystem/devicealert-type) | `http://terminology.hl7.org/CodeSystem/devicealert-type` |
+| SNOMED CT | `http://snomed.info/sct` |
 {:.grid}
+
+### Alert Codes
+
+All alert codes (`DeviceAlert.code`) used in the examples are contained in the value set [DeviceAlert Condition Codes](http://terminology.hl7.org/ValueSet/devicealert-condition) (`http://terminology.hl7.org/ValueSet/devicealert-condition`) of HL7 Terminology (THO), which contains the event codes of ISO/IEEE 11073-10101 (MDC). The [Personal Health Device IG](https://hl7.org/fhir/uv/phd/) binds `DeviceAlert.code` to the same codes. This guide does not bind `DeviceAlert.code` to a value set yet.
 
 ### MDC Source / Code Pairs
 
@@ -25,4 +30,5 @@ The table below lists such pairs per scenario. **It is illustrative and not norm
 | Communication lost | technical | `69721` MDC_DEV_ANALY_RESP_RATE_MDS (Device) | `196748` MDC_EVT_COMM_LOST | – | [Communication lost](DeviceAlert-TechnicalAlertExample.html) |
 | Battery charge below low limit | technical | `69721` MDC_DEV_ANALY_RESP_RATE_MDS (Device) | `196802` MDC_EVT_BATT_LO | `67996` MDC_ATTR_VAL_BATT_CHARGE | [Battery low](DeviceAlert-TechnicalLimitAlertExample.html) |
 | Battery needs replacement | advisory | `69721` MDC_DEV_ANALY_RESP_RATE_MDS (Device) | `203286` MDC_EVT_ADVIS_BATT_REPLACE | – | [Replace battery](DeviceAlert-AdvisoryAlertExample.html) |
+| Nurse call button pressed | advisory | `720382004` Nurse call system (Device, SNOMED CT) | `203412` MDC_EVT_ADVIS_NURSE_CALL | text only: "Nurse call button pressed" | [Nurse call](DeviceAlert-AdvisoryNurseCallExample.html) |
 {:.grid}

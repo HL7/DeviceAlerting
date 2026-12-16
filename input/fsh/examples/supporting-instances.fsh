@@ -81,3 +81,33 @@ Description: "The battery level of the MDS, whose value fell below the configure
 * device = Reference(ExampleMdsDevice)
 * effectiveDateTime = "2026-09-01T09:20:00+02:00"
 * valueQuantity = 12 '%' "%"
+
+Instance: ExampleRoom
+InstanceOf: Location
+Usage: #example
+Title: "Example Patient Room"
+Description: "A patient room, the location of the nurse call advisory."
+* status = #active
+* name = "Ward 3, Room 12"
+* form = http://terminology.hl7.org/CodeSystem/location-physical-type#ro "Room"
+
+Instance: ExampleNurseCallSystem
+InstanceOf: Device
+Usage: #example
+Title: "Example Nurse Call System"
+Description: "A nurse call system with a call button in the patient room. It is not a medical device and does not follow the PoCD device hierarchy."
+* status = #active
+* type = http://snomed.info/sct#720382004 "Nurse call system"
+* location = Reference(ExampleRoom)
+
+Instance: ExampleNurseCallObservation
+InstanceOf: Observation
+Usage: #example
+Title: "Example Nurse Call Button Observation"
+Description: "The observation that the nurse call button in the patient room was pressed. No standard code is used for the observation; it is described in text only."
+* status = #final
+* code.text = "Nurse call button pressed"
+* subject = Reference(ExamplePatient)
+* device = Reference(ExampleNurseCallSystem)
+* effectiveDateTime = "2026-09-01T11:30:00+02:00"
+* valueBoolean = true

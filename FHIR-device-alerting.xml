@@ -4,6 +4,7 @@
 <artifactPageExtension value="-definitions"/>
 <artifactPageExtension value="-examples"/>
 <artifactPageExtension value="-mappings"/>
+<artifact id="DeviceAlert/AdvisoryNurseCallExample" key="DeviceAlert-AdvisoryNurseCallExample" name="Advisory Alert Example - Nurse Call"/>
 <artifact id="DeviceAlert/AdvisoryAlertExample" key="DeviceAlert-AdvisoryAlertExample" name="Advisory Alert Example - Replace Battery"/>
 <artifact id="StructureDefinition/device-advisory-alert" key="StructureDefinition-device-advisory-alert" name="Device Advisory Alert"/>
 <artifact id="StructureDefinition/device-physiological-alert" key="StructureDefinition-device-physiological-alert" name="Device Physiological Alert"/>
@@ -13,7 +14,10 @@
 <artifact id="Observation/ExampleBatteryChargeObservation" key="Observation-ExampleBatteryChargeObservation" name="Example Battery Charge Observation"/>
 <artifact id="Device/ExampleChannelDevice" key="Device-ExampleChannelDevice" name="Example Channel Device"/>
 <artifact id="Device/ExampleMdsDevice" key="Device-ExampleMdsDevice" name="Example MDS Device"/>
+<artifact id="Observation/ExampleNurseCallObservation" key="Observation-ExampleNurseCallObservation" name="Example Nurse Call Button Observation"/>
+<artifact id="Device/ExampleNurseCallSystem" key="Device-ExampleNurseCallSystem" name="Example Nurse Call System"/>
 <artifact id="Patient/ExamplePatient" key="Patient-ExamplePatient" name="Example Patient"/>
+<artifact id="Location/ExampleRoom" key="Location-ExampleRoom" name="Example Patient Room"/>
 <artifact id="DeviceMetric/ExampleRespRateMetric" key="DeviceMetric-ExampleRespRateMetric" name="Example Respiration Rate Metric"/>
 <artifact id="Observation/ExampleRespRateObservation" key="Observation-ExampleRespRateObservation" name="Example Respiration Rate Observation"/>
 <artifact id="Observation/ExampleRespRateHighObservation" key="Observation-ExampleRespRateHighObservation" name="Example Respiration Rate Observation Above Limit"/>
