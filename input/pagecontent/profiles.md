@@ -77,7 +77,7 @@ Example: [Communication lost](DeviceAlert-TechnicalAlertExample.html).
 
 ### Device Technical Limit Alert
 
-[Device Technical Limit Alert](StructureDefinition-device-technical-limit-alert.html) describes a technical alert raised because a device-internal value crossed a configured limit, for example a battery charge falling below its threshold. Because `derivedFrom.observation` is mandatory in the base resource, the alert conveys the underlying observation as well as the limit.
+[Device Technical Limit Alert](StructureDefinition-device-technical-limit-alert.html) describes a technical alert raised because a device-internal value crossed a configured limit, for example a battery charge falling below its threshold. Because `derivedFrom.observation` is mandatory in the base resource when any `derivedFrom` element is present, the alert conveys the underlying observation as well as the limit.
 
 Example: [Battery low](DeviceAlert-TechnicalLimitAlertExample.html).
 
@@ -89,7 +89,7 @@ Examples: [Replace battery](DeviceAlert-AdvisoryAlertExample.html), [Nurse call]
 
 ### Observation and Device
 
-In all profiles, when the Observation referenced in `derivedFrom.observation` and the DeviceAlert originate from the same DeviceMetric or Device, `Observation.device` SHOULD reference the same DeviceMetric or Device as `DeviceAlert.device`.
+In all profiles, when the Observation referenced in `derivedFrom.observation` and the DeviceAlert originate from the same DeviceMetric or Device, `DeviceAlert.device` SHOULD reference the same DeviceMetric or Device as `Observation.device`.
 
 ### Device Hierarchy
 

@@ -8,6 +8,6 @@ Description: "A DeviceAlert representing a technical alert condition, where the 
 * type = http://terminology.hl7.org/CodeSystem/devicealert-type#technical
 * device 1..1
 * device ^comment = "A technical alert can be raised at any level of the device hierarchy. Point-of-care devices following the Point-of-Care Device IG usually reference the MDS Device, the top level of the model; a VMD or Channel Device, or a DeviceMetric for an alert about a single measurement, is also possible. Personal health devices following the Personal Health Device IG simply reference the Device."
-* derivedFrom.observation ^comment = "When the Observation and the DeviceAlert originate from the same DeviceMetric or Device, Observation.device SHOULD reference the same DeviceMetric or Device as DeviceAlert.device."
+* derivedFrom.observation ^comment = "When the Observation and the DeviceAlert originate from the same DeviceMetric or Device, DeviceAlert.device SHOULD reference the same DeviceMetric or Device as Observation.device."
 * obeys dal-1
 * insert DeviceAlertMustSupport
