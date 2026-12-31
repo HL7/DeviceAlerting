@@ -3,3 +3,9 @@ input-cache/**
 output/**
 temp/**
 template/**
+notes/**
+.DS_Store
+
+# IG Publisher build scripts: not committed (IG Publisher 3.0.11 error), get them from HL7/ig-publisher-scripts
+_build.bat
+_build.sh
